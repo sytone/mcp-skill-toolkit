@@ -241,8 +241,11 @@ Invoke-psake -TaskList Deploy -Properties @{
 The default `Deploy` target is `$HOME/.botnexus/skills`. It replaces the contents
 of matching skill folders, preserves existing
 `references/custom-instructions.md`, and leaves unrelated skills alone.
-Back up any other hand-edited files before deploying. Set `TargetSkillsDir`
-explicitly for another agent runtime's skills directory.
+Back up any other hand-edited files before deploying. Guidance embedded in a
+deployed `SKILL.md` or other skill files is not preserved; move it into
+`references/custom-instructions.md` and compare a staged copy first, as
+described in [Creating a skill](docs/creating-skills.md#guidance-outside-this-file-is-replaced).
+Set `TargetSkillsDir` explicitly for another agent runtime's skills directory.
 
 ## Tests
 
