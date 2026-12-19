@@ -27,7 +27,9 @@ installed skills.
 - Source and test PowerShell syntax.
 - Server selection, transport conversion, tool policy, quoting, and safe names.
 - Agency inventory parsing and local configuration updates using fixtures.
-- Tool/parameter extraction and generated skill contents.
+- Tool/parameter extraction and generated skill contents, including workflow
+  guidance that continues multi-step requests through the supported scripts
+  with result checks, uncertain-write reconciliation, and approval/denial holds.
 - Generated wrapper execution against a local fake CLI, including JSON, UTF-8,
   input files/stdin, invalid input, named parameters, and failure propagation.
 - The generated wrapper tool-call log contract: records, opt-out, overrides,
@@ -37,7 +39,8 @@ installed skills.
   persistent/concurrent calls, server callbacks, inventory-change notifications,
   script/Windows command-shim entry points, failure/timeout blocking, no tool
   replay, child-process cleanup, and temporary-config cleanup.
-- Offline builds, isolated deployment and custom-instruction preservation.
+- Offline builds, isolated deployment and custom-instruction preservation,
+  including replacement of guidance embedded in a deployed `SKILL.md`.
 - Source-only packaging, including planted fake credentials that must stay out.
 - The local C# CLI's MSTest coverage, including child-process execution and
   local stdio/loopback HTTP protocol fixtures.

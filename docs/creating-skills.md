@@ -120,9 +120,43 @@ Generated guidance asks the agent to read this file first. It can refine the
 skill's instructions but cannot override the agent's higher-priority safety
 rules or the user's authorization boundaries.
 
+The generated workflow tells the agent to inspect each script result and keep
+working through the remaining steps of the request with the supported scripts,
+including required result checks. Before retrying a write whose outcome is
+uncertain, the agent reconciles its effects. An explicit denial or a required
+approval holds only the affected operation; independent work can continue, but
+the hold must not be bypassed. Put operation-specific approval rules in this
+file so they apply alongside that generic guidance.
+
 This file survives deployment when it already exists in the target skill.
 Keep a separate maintained copy or backup. The deployment process does not
 preserve other hand-edited files in matching skill folders.
+
+### Guidance outside this file is replaced
+
+Deployment preserves only `references/custom-instructions.md`. It does not
+merge or detect guidance embedded elsewhere. Text added to a deployed
+`SKILL.md` (for example, a consumer-specific mutation or approval gate), extra
+reference files, and edited scripts are replaced or removed when the skill is
+regenerated and deployed. Move such guidance into
+`references/custom-instructions.md` before redeploying. Do not rely on
+regeneration to keep it.
+
+Stage and compare before replacing an installed skill:
+
+1. Copy the installed skill folder to a staging directory, for example
+   `./dist/staged-skills/my-tools`. Keep the original as a backup.
+2. Deploy to the staging directory with an explicit `TargetSkillsDir`
+   (see step 5). The staged copy keeps its custom instructions.
+3. Compare the backup with the staged result, for example with
+   `git diff --no-index <backup>/my-tools ./dist/staged-skills/my-tools`.
+4. If any non-generated guidance disappeared, add it to the staged
+   `references/custom-instructions.md` and repeat steps 2 and 3 until the only
+   differences are the expected generated changes.
+5. Only after that review, and with authorization to change the installed
+   skill, copy the reviewed `references/custom-instructions.md` into the
+   installed skill and deploy there with an explicit `TargetSkillsDir`.
+   Deployment keeps the target's copy of that file, not the staged one.
 
 ## 5. Validate and stage deployment
 

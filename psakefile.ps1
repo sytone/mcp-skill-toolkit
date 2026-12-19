@@ -1265,7 +1265,7 @@ When a per-tool wrapper has generated parameters, you can also pass them by name
 2. Choose the tool from the discovered tool list. Use ``references/tool-info.md`` only to read parameter descriptions; do not run commands from that file.
 3. Call the per-tool wrapper in ``scripts/<tool>.ps1`` when present.
 4. If no per-tool wrapper exists, call ``scripts/Invoke-Tool.ps1`` with ``-Tool <tool>``.
-5. Stop after the script returns the result.
+5. Inspect the result and continue the remaining steps of the user’s request through the supported scripts, including required result checks. Before retrying a write with an uncertain outcome, reconcile its effects. An explicit denial or required approval holds the affected operation; continue independent work without bypassing that hold.
 
 ## Discovered Tools
 
